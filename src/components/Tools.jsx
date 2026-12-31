@@ -3,7 +3,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { siNextdotjs, siFigma, siAnthropic, siN8n } from 'simple-icons';
 import { EASE } from '../lib.js';
 
-// Tools flow into the Scalea engine, which turns them into outcomes.
+// Tools flow into the ACME TECH engine, which turns them into outcomes.
 // Positions are % of the stage so the SVG wiring lines up at every width.
 export const TOOLS = [
   { icon: siFigma, name: 'Figma', role: 'Design', y: 17 },
@@ -149,7 +149,7 @@ export default function Tools() {
           <span className="tl-ring r1" aria-hidden="true" />
           <span className="tl-ring r2" aria-hidden="true" />
           <span className="tl-core"><Mark /></span>
-          <span className="tl-label"><i />Scalea engine</span>
+          <span className="tl-label"><i />ACME TECH engine</span>
         </motion.div>
 
         {OUTCOMES.map((o, i) => (

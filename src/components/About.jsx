@@ -10,10 +10,10 @@ import Globe from './Globe.jsx';
 // service cards.
 
 export const STATEMENT =
-  'We’re Scalea, a studio in Kathmandu that designs, builds, launches and grows digital products for brands in Nepal and around the world.';
+  'We’re ACME TECH, a studio in Kathmandu that designs, builds, launches and grows digital products for brands in Nepal and around the world.';
 const WORDS = STATEMENT.split(' ');
 // Words that stay a touch brighter once lit.
-const KEY = new Set(['Scalea,', 'Kathmandu', 'designs,', 'builds,', 'launches', 'grows']);
+const KEY = new Set(['ACME', 'TECH,', 'Kathmandu', 'designs,', 'builds,', 'launches', 'grows']);
 
 // From the statement entering the lower part of the screen to it passing a third of the way up.
 const LIGHT_RANGE = (top, height, vh) => [top - vh * 0.85, top + height - vh * 0.35];
@@ -167,7 +167,7 @@ export default function About() {
   return (
     <section className={`ab ${near ? '' : 'is-idle'}`} id="about" ref={ref}>
       <motion.div className="ab-head" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
-        <motion.span className="wk-eyebrow" variants={fade}><i />About Scalea</motion.span>
+        <motion.span className="wk-eyebrow" variants={fade}><i />About ACME TECH</motion.span>
         <Statement />
       </motion.div>
 

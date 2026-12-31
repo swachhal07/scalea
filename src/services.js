@@ -10,11 +10,11 @@ export const SERVICES = [
     label: 'Web Development',
     card: 'build',
     name: 'Web development',
-    title: 'Web Development Company in Nepal — Scalea',
+    title: 'Web Development Company in Nepal — ACME TECH',
     description:
-      'Fast, search-ready websites, web apps and e-commerce built in Kathmandu by Scalea, with a clickable prototype on day two and a live site by day seven.',
+      'Fast, search-ready websites, web apps and e-commerce built in Kathmandu by ACME TECH, with a clickable prototype on day two and a live site by day seven.',
     summary:
-      'Scalea’s web development service: what is included (websites, web apps, e-commerce, custom software), how the seven-day build works, related client work and common questions.',
+      'ACME TECH’s web development service: what is included (websites, web apps, e-commerce, custom software), how the seven-day build works, related client work and common questions.',
     h1: 'Websites and web apps that load fast and get found.',
     lede: 'We design and build marketing sites, web apps and online stores that are quick on any phone, easy for your team to update, and set up for search and AI answers from the first deploy.',
     includes: [
@@ -41,11 +41,11 @@ export const SERVICES = [
     label: 'Mobile Apps',
     card: null,
     name: 'Mobile app development',
-    title: 'Mobile App Development in Nepal — iOS & Android — Scalea',
+    title: 'Mobile App Development in Nepal — iOS & Android — ACME TECH',
     description:
-      'Scalea designs and builds iOS and Android apps in Kathmandu: from a clickable prototype to store launch, testing and app-store optimisation.',
+      'ACME TECH designs and builds iOS and Android apps in Kathmandu: from a clickable prototype to store launch, testing and app-store optimisation.',
     summary:
-      'Scalea’s mobile app service: design, build, testing and app-store launch for iOS and Android, the process, and common questions.',
+      'ACME TECH’s mobile app service: design, build, testing and app-store launch for iOS and Android, the process, and common questions.',
     h1: 'Mobile apps people keep on their phones.',
     lede: 'We design and build iOS and Android apps around one clear job for your customers, then take them through testing and store launch so day one goes right.',
     includes: [
@@ -72,11 +72,11 @@ export const SERVICES = [
     label: 'UX & SEO Audits',
     card: 'review',
     name: 'UX and SEO audits',
-    title: 'UX, SEO & Website Performance Audit — Scalea',
+    title: 'UX, SEO & Website Performance Audit — ACME TECH',
     description:
-      'Find what is holding your website back. Scalea audits UX, SEO, Core Web Vitals and AI-search readiness and gives you a clear, prioritised plan to fix it.',
+      'Find what is holding your website back. ACME TECH audits UX, SEO, Core Web Vitals and AI-search readiness and gives you a clear, prioritised plan to fix it.',
     summary:
-      'Scalea’s audit service: UX testing, technical SEO, Core Web Vitals and AI-search readiness reviews, delivered as a prioritised fix plan, plus common questions.',
+      'ACME TECH’s audit service: UX testing, technical SEO, Core Web Vitals and AI-search readiness reviews, delivered as a prioritised fix plan, plus common questions.',
     h1: 'Find what’s holding growth back.',
     lede: 'A focused review of your website or app: where visitors get stuck, why search engines and AI assistants miss you, and what slows your pages down. You get a clear, prioritised plan to fix it, most important first.',
     includes: [
@@ -103,11 +103,11 @@ export const SERVICES = [
     label: 'Launch & ASO',
     card: 'launch',
     name: 'Launch, QA and app-store optimisation',
-    title: 'Product Launch, QA Testing & App Store Optimisation — Scalea',
+    title: 'Product Launch, QA Testing & App Store Optimisation — ACME TECH',
     description:
-      'Testing, QA and app-store optimisation so launch day goes right: Scalea checks every device, sets up analytics and gets your app or site found.',
+      'Testing, QA and app-store optimisation so launch day goes right: ACME TECH checks every device, sets up analytics and gets your app or site found.',
     summary:
-      'Scalea’s launch service: QA and device testing, app-store optimisation, analytics setup and launch campaigns, with related client work and common questions.',
+      'ACME TECH’s launch service: QA and device testing, app-store optimisation, analytics setup and launch campaigns, with related client work and common questions.',
     h1: 'A launch that lands.',
     lede: 'Testing, QA and app-store optimisation so day one goes right: every device checked, analytics in place, and your product easy to find the moment it goes live.',
     includes: [
@@ -133,11 +133,11 @@ export const SERVICES = [
     label: 'SEO & Paid Ads',
     card: 'market',
     name: 'SEO and paid ads',
-    title: 'SEO Agency & Google / Meta Ads in Nepal — Scalea',
+    title: 'SEO Agency & Google / Meta Ads in Nepal — ACME TECH',
     description:
-      'Get found and get chosen. Scalea runs SEO, Google and Meta ads and content for businesses in Nepal and abroad, with monthly reports on what moves your numbers.',
+      'Get found and get chosen. ACME TECH runs SEO, Google and Meta ads and content for businesses in Nepal and abroad, with monthly reports on what moves your numbers.',
     summary:
-      'Scalea’s marketing service: search engine optimisation, Google and Meta ads, and content, run monthly with reporting, plus related client work and common questions.',
+      'ACME TECH’s marketing service: search engine optimisation, Google and Meta ads, and content, run monthly with reporting, plus related client work and common questions.',
     h1: 'Get found. Get chosen.',
     lede: 'Search, paid campaigns and content that compound over time. We bring the right people to your site from Google, social and AI answers, then report every month on what is working.',
     includes: [
@@ -164,11 +164,11 @@ export const SERVICES = [
     label: 'AI & GEO',
     card: 'ai',
     name: 'AI search optimisation (GEO) and automation',
-    title: 'Generative Engine Optimisation (GEO) & AI Automation — Scalea',
+    title: 'Generative Engine Optimisation (GEO) & AI Automation — ACME TECH',
     description:
-      'Show up in AI answers. Scalea helps brands get cited by ChatGPT, Gemini, Claude and Perplexity, and automates the busywork that slows teams down.',
+      'Show up in AI answers. ACME TECH helps brands get cited by ChatGPT, Gemini, Claude and Perplexity, and automates the busywork that slows teams down.',
     summary:
-      'Scalea’s AI service: generative engine optimisation so AI assistants can find and cite you, plus AI automation and chatbots, with common questions.',
+      'ACME TECH’s AI service: generative engine optimisation so AI assistants can find and cite you, plus AI automation and chatbots, with common questions.',
     h1: 'Show up in AI answers.',
     lede: 'More of your customers now ask ChatGPT, Gemini, Claude and Perplexity before they search. We make your brand easy for those assistants to read, trust and cite, and we automate the work that slows your team.',
     includes: [

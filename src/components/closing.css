@@ -177,7 +177,7 @@
   .ft-col:last-child ul { justify-items: center; }
   .ft-col:last-child b { margin-bottom: 14px; }
   .ft-col:last-child li:first-child a { font-size: 19px; font-weight: 600; color: #fff; }
-  .ft-word { height: 30vw; margin-top: 44px; }
+  .ft-word { height: 62vw; margin-top: 44px; }
   /* Copyright left, Privacy and Terms right, Back to top centred below */
   /* Everything centred: back to top, then Privacy and Terms, then the copyright */
   .ft-bottom { flex-direction: column; align-items: center; gap: 16px; padding-top: 26px; font-size: 12.5px; text-align: center; }

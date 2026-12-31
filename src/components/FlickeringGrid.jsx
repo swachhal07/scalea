@@ -224,14 +224,16 @@ function buildMask({
   ctx.font = `${fontWeight} ${fontSize}px ${face}`;
 
   const limit = width * fitWidth;
-  const measured = ctx.measureText(text).width;
+  // A newline in the text stacks it, one centred line under the other.
+  const lines = text.split('\n');
+  const measured = Math.max(...lines.map((line) => ctx.measureText(line).width));
   const size = measured > limit ? Math.floor(fontSize * (limit / measured)) : fontSize;
 
   ctx.font = `${fontWeight} ${size}px ${face}`;
   ctx.fillStyle = '#fff';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, width / 2, textY);
+  lines.forEach((line, n) => ctx.fillText(line, width / 2, textY + (n - (lines.length - 1) / 2) * size * 0.95));
 
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   const mask = new Uint8Array(cols * rows);

@@ -28,7 +28,7 @@ const LINKS = [
 
 export function Logo() {
   return (
-    <a href="/#top" className="logo" aria-label="Scalea home">
+    <a href="/#top" className="logo" aria-label="ACME TECH home">
       <span className="logo-tile">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <rect x="2" y="14" width="5" height="8" rx="1.2" fill="currentColor" opacity="0.35" />
@@ -36,7 +36,7 @@ export function Logo() {
           <rect x="17" y="2" width="5" height="20" rx="1.2" fill="currentColor" />
         </svg>
       </span>
-      <span>SCALEA</span>
+      <span>ACME TECH</span>
     </a>
   );
 }

@@ -1,5 +1,5 @@
 /**
- * Scalea careers form → Google Drive + Google Sheet.
+ * ACME TECH careers form → Google Drive + Google Sheet.
  *
  * Setup (once):
  *  1. Create a Google Sheet. Extensions → Apps Script, paste this file, save.
@@ -11,7 +11,7 @@
  */
 
 const NOTIFY = 'scalea@gmail.com';
-const FOLDER = 'Scalea CVs';
+const FOLDER = 'ACME TECH CVs';
 const FIELDS = ['submittedAt', 'name', 'email', 'phone', 'role', 'link', 'note', 'cv'];
 
 function cvFolder() {

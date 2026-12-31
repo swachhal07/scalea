@@ -200,7 +200,7 @@ export default function Careers() {
       </motion.div>
 
       <div className="sp-foot">
-        <span>© {new Date().getFullYear()} Scalea. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} ACME TECH. All rights reserved.</span>
         <span>
           <a href="/">Back to site</a>
           <a href="/privacy">Privacy</a>

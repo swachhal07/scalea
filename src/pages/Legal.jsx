@@ -17,7 +17,7 @@ export const PRIVACY = [
   {
     h: 'Who we are',
     p: [
-      <>Scalea is a digital studio based in Kathmandu, Nepal. This policy explains what we collect when you use this website or get in touch with us, and what we do with it. If anything here is unclear, write to <Mail />.</>,
+      <>ACME TECH is a digital studio based in Kathmandu, Nepal. This policy explains what we collect when you use this website or get in touch with us, and what we do with it. If anything here is unclear, write to <Mail />.</>,
     ],
   },
   {
@@ -67,7 +67,7 @@ export const TERMS = [
   {
     h: 'Our content',
     p: [
-      'The text, design, graphics and code on this site belong to Scalea unless stated otherwise. Client names and logos belong to their owners and are shown to describe work we have done for them. You may share links to our pages, but please do not copy or reuse our content without permission.',
+      'The text, design, graphics and code on this site belong to ACME TECH unless stated otherwise. Client names and logos belong to their owners and are shown to describe work we have done for them. You may share links to our pages, but please do not copy or reuse our content without permission.',
     ],
   },
   {
@@ -130,7 +130,7 @@ function LegalPage({ eyebrow, title, lede, sections }) {
       </motion.div>
 
       <div className="sp-foot">
-        <span>© {new Date().getFullYear()} Scalea. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} ACME TECH. All rights reserved.</span>
         <span>
           <a href="/">Back to site</a>
           <a href="/privacy">Privacy</a>

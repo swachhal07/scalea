@@ -58,7 +58,7 @@ const home = () => [
     ),
   ].join('\n\n'),
   [
-    h(2, 'About Scalea'),
+    h(2, 'About ACME TECH'),
     `${esc(STATEMENT)} ${esc(CARDS.studio.join(' '))}`,
     `${h(3, 'In numbers')}\n\n${list(NUMBERS.map((n) => `**${n.n}${n.suffix} ${esc(n.k.toLowerCase())}**: ${esc(n.d)}`))}`,
     `${h(3, CARDS.team)}\n\n${esc(CARDS.teamCopy)}`,
@@ -118,7 +118,7 @@ const legal = (head, sections) => () => [
 const RENDERERS = {
   '/': { body: home, related: [...SERVICE_PAGES.map((s) => [cap(s.name), servicePath(s)]), ['Start a project', '/start'], ['Careers', '/careers'], ['Privacy policy', '/privacy'], ['Terms of use', '/terms']] },
   '/start': { body: start, related: [['Home', '/'], ['Selected work', '/#work'], ['Privacy policy', '/privacy']] },
-  '/careers': { body: careers, related: [['Home', '/'], ['About Scalea', '/#about'], ['Privacy policy', '/privacy']] },
+  '/careers': { body: careers, related: [['Home', '/'], ['About ACME TECH', '/#about'], ['Privacy policy', '/privacy']] },
   ...Object.fromEntries(
     SERVICE_PAGES.map((s) => [
       servicePath(s),

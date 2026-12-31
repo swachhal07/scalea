@@ -95,7 +95,7 @@ export default function Closing() {
       <footer className="ft">
         <div className="ft-top">
           <div className="ft-brand">
-            <a href="#top" className="logo"><span className="logo-tile"><Logo /></span><span>SCALEA</span></a>
+            <a href="#top" className="logo"><span className="logo-tile"><Logo /></span><span>ACME TECH</span></a>
             <p>We build digital products and help businesses grow through technology, marketing and AI.</p>
             <ul className="ft-social">
               <SocialLinks />
@@ -116,7 +116,7 @@ export default function Closing() {
         </div>
         <FlickeringGrid
           className="ft-word"
-          text="SCALEA"
+          text={narrow ? 'ACME\nTECH' : 'ACME TECH'}
           fontSize={280}
           fontWeight={800}
           fitWidth={0.94}
@@ -129,7 +129,7 @@ export default function Closing() {
           textOnly
         />
         <div className="ft-bottom">
-          <span>© {new Date().getFullYear()} Scalea. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} ACME TECH. All rights reserved.</span>
           <span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
           <button type="button" className="ft-top-btn" onClick={toTop}>Back to top <i aria-hidden="true">↑</i></button>
         </div>

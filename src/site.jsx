@@ -7,7 +7,7 @@ export const SITE = {
   // How the number is shown on the site.
   phone: '+977 974-875-9519',
   // The message a visitor's WhatsApp opens with, ready to send.
-  whatsappText: 'Hi Scalea, I want to build a website.',
+  whatsappText: 'Hi ACME TECH, I want to build a website.',
   linkedin: 'https://www.linkedin.com/in/swachhal-lamsal-126b2b310/',
   instagram: '',
   // Google Apps Script web app URL that writes career applications to a Google Sheet
