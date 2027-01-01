@@ -23,6 +23,7 @@ const LINKS = [
   ['Services', '/#services'],
   ['Solutions', '/#process'],
   ['Work', '/#work'],
+  ['Pricing', '/pricing'],
   ['About', '/#about'],
 ];
 

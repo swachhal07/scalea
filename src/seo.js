@@ -39,6 +39,14 @@ export const PAGES = {
       'Project enquiry page: what happens after you send a brief, the services, budget ranges and timelines you can pick, and how to contact ACME TECH directly.',
     group: 'core',
   },
+  '/pricing': {
+    title: 'Website & SEO Packages and Pricing — ACME TECH',
+    description:
+      'Compare ACME TECH’s website and SEO packages: what each one includes, what it costs, and what you save by taking a website and SEO together.',
+    summary:
+      'Pricing page: three one-time website packages, three monthly SEO packages and a website + SEO bundle, with what each includes and common pricing questions.',
+    group: 'core',
+  },
   '/careers': {
     title: 'Careers — ACME TECH',
     description:

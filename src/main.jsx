@@ -16,6 +16,7 @@ import './components/closing.css';
 import './pages/start.css';
 import './pages/legal.css';
 import './pages/services.css';
+import './pages/pricing.css';
 
 // Where a page opens is the app's call (useScrollOnRoute in App.jsx), so the browser
 // doesn't restore an old scroll position on reload or back and forward.

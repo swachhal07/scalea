@@ -9,6 +9,7 @@ import { STEPS } from '../howwework/steps.js';
 import { SERVICES, servicePath } from '../services.js';
 import { whatsappHref } from '../site.jsx';
 import { goBack } from '../router.jsx';
+import { groupById, lowest, money } from '../pricing.js';
 
 // One service: a hero with a stage of the home page's glass cards, what's included, the
 // process, who it's for beside related clients (or the tools), common questions and the
@@ -60,6 +61,7 @@ function Head({ k, title, children }) {
 export default function ServicePage({ route }) {
   const s = SERVICES.find((x) => servicePath(x) === route);
   const work = workFor(s);
+  const packages = s.pricing && groupById(s.pricing);
   const others = SERVICES.filter((x) => x !== s);
 
   return (
@@ -96,7 +98,11 @@ export default function ServicePage({ route }) {
         </div>
 
         <motion.section className="sv-section" {...inView} aria-labelledby="sv-included">
-          <Head k="What’s included" title={<span id="sv-included">Everything in {s.name.toLowerCase()}.</span>} />
+          <Head k="What’s included" title={<span id="sv-included">Everything in {s.name.toLowerCase()}.</span>}>
+            {packages && (
+              <>{packages.label} packages start at {money(lowest(packages))} {packages.unit}. <a href={`/pricing#${packages.id}`} className="sv-price-link">See the packages</a></>
+            )}
+          </Head>
           <ol className="sv-grid">
             {s.includes.map(([t, d], i) => (
               <motion.li key={t} className="sv-card" variants={fade} custom={i % 3} onMouseMove={track}>

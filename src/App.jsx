@@ -4,6 +4,7 @@ import Nav from './components/Nav.jsx';
 import WhatWeDo from './components/WhatWeDo.jsx';
 import HowWeWork from './components/HowWeWork.jsx';
 import Work from './components/Work.jsx';
+import Packages from './components/Packages.jsx';
 import About from './components/About.jsx';
 import Tools from './components/Tools.jsx';
 import Closing from './components/Closing.jsx';
@@ -21,9 +22,11 @@ const Privacy = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m
 const Terms = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Terms })));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 const ServicePage = lazy(() => import('./pages/ServicePage.jsx'));
+const Pricing = lazy(() => import('./pages/Pricing.jsx'));
 
 export const PAGES = {
   '/start': StartProject,
+  '/pricing': Pricing,
   '/careers': Careers,
   '/privacy': Privacy,
   '/terms': Terms,
@@ -73,7 +76,7 @@ function useSmoothScroll() {
   }, []);
 }
 
-const BELOW_FOLD = [WhatWeDo, HowWeWork, Work, About, Tools, Closing];
+const BELOW_FOLD = [WhatWeDo, HowWeWork, Work, Packages, About, Tools, Closing];
 
 // The hero paints first; the sections below it then mount one per task, each in
 // a transition, so no single render or commit blocks the main thread for long.

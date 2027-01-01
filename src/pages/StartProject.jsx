@@ -4,6 +4,7 @@ import { EASE, titleReveal } from '../lib.js';
 import AntiMetalButton from '../components/ui/AntiMetalButton.jsx';
 import { Field, Group, isEmail } from './Field.jsx';
 import { SITE, whatsappHref } from '../site.jsx';
+import { planChoice } from '../pricing.js';
 
 export const SERVICES = [
   'Website', 'Web app', 'Mobile app', 'UX & SEO audit', 'SEO & paid ads', 'AI & automation',
@@ -32,8 +33,14 @@ const reveal = {
 };
 
 const EMPTY = {
-  name: '', email: '', company: '', services: [], budget: '', timeline: '', details: '',
+  name: '', email: '', company: '', services: [], budget: '', timeline: '', details: '', plan: '',
 };
+
+// Arriving from a package on the pricing page (/start?plan=<id>) fills in what it covers.
+function startingForm() {
+  const choice = import.meta.env.SSR ? null : planChoice(new URLSearchParams(window.location.search).get('plan'));
+  return choice ? { ...EMPTY, plan: choice.name, services: choice.services } : EMPTY;
+}
 
 /** Fold the answers into a readable brief for the inbox. */
 function composeBrief(form) {
@@ -41,6 +48,7 @@ function composeBrief(form) {
     `Name: ${form.name}`,
     `Email: ${form.email}`,
     form.company && `Company: ${form.company}`,
+    form.plan && `Package: ${form.plan}`,
     form.services.length && `Needs: ${form.services.join(', ')}`,
     form.budget && `Budget: ${form.budget}`,
     form.timeline && `Timeline: ${form.timeline}`,
@@ -52,7 +60,7 @@ function composeBrief(form) {
 }
 
 export default function StartProject() {
-  const [form, setForm] = useState(EMPTY);
+  const [form, setForm] = useState(startingForm);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(null);
 
@@ -159,6 +167,13 @@ export default function StartProject() {
                   placeholder="Where you work"
                 />
               </Field>
+
+              {form.plan && (
+                <div className="sp-plan">
+                  <span><small>Package</small>{form.plan}</span>
+                  <button type="button" onClick={() => set('plan', '')} aria-label="Remove the package">Remove</button>
+                </div>
+              )}
 
               <Group label="What do you need?" hint="Pick any">
                 {SERVICES.map((s) => (

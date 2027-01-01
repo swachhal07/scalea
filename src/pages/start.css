@@ -124,6 +124,12 @@
 .sp-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 4px; }
 .sp-submit p { font-size: 13.5px; color: rgba(255, 255, 255, 0.45); }
 
+/* The package picked on the pricing page */
+.sp-plan { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); font-size: 15px; color: #fff; }
+.sp-plan small { display: block; margin-bottom: 2px; font-size: 13px; color: rgba(255, 255, 255, 0.62); }
+.sp-plan button { padding: 8px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; color: rgba(255, 255, 255, 0.75); }
+.sp-plan button:hover { color: #fff; }
+
 /* ---------- Sent state ---------- */
 .sp-done { display: grid; justify-items: start; gap: 16px; padding: clamp(16px, 2vw, 32px) 0; }
 .sp-done-mark {

@@ -1,0 +1,150 @@
+/* ================= Pricing ================= */
+/* The page is black with one giant word, three glass cards in front of it and streaks of light
+   behind (both painted by glass-lens.js). Questions come from services.css. */
+.sv.pr { background: #000; }
+.pk { position: relative; overflow-x: clip; padding: clamp(96px, 9vw, 136px) var(--gutter) 1px; background: #000; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.pk .pr-stage { padding-top: 0; }
+.pr-stage { position: relative; isolation: isolate; container-type: inline-size; max-width: 1240px; margin: 0 auto; padding-top: 136px; }
+.pr-streaks { position: absolute; z-index: -1; left: -100px; top: 0; width: calc(100% + 200px); height: calc(100% + 160px); pointer-events: none; }
+.pr-streaks, .pr-lens { opacity: 0; transition: opacity 1.2s var(--ease) 0.5s; }
+.is-ready .pr-streaks, .is-ready .pr-lens { opacity: 1; }
+
+.pr-bar { position: relative; z-index: 1; display: grid; place-items: center; min-height: 48px; }
+.pr-bar .sv-back { position: absolute; left: 0; top: 4px; }
+.pr-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: #000; border: 1px solid rgba(255, 255, 255, 0.14); }
+.pr-switch::before {
+  content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px;
+  background: linear-gradient(180deg, #333, #161616); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.45s var(--ease);
+}
+.pr-switch[data-on='1']::before { transform: translateX(100%); }
+.pr-switch button { position: relative; min-width: 122px; height: 42px; padding: 0 20px; border-radius: 10px; font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.66); transition: color 0.3s var(--ease); }
+.pr-switch button:hover, .pr-switch button[aria-pressed='true'] { color: #fff; }
+
+/* As wide as the cards, whatever the screen: sized from the stage */
+.pr-word {
+  width: max-content; margin: -2.4cqw auto 0; padding: 0 0.045em; /* room for the letters the tight spacing pushes past the box */
+  font-size: 30.4cqw; font-weight: 700; line-height: 1.12; letter-spacing: -0.045em; white-space: nowrap;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  user-select: none; pointer-events: none; /* its box reaches up over the switch */
+}
+
+/* Both services keep their place, so switching never moves the page or repaints the glass */
+.pr-sets { display: grid; margin-top: -14.2cqw; }
+.pr-set { grid-area: 1 / 1; display: flex; flex-direction: column; visibility: hidden; }
+.pr-set.is-on { visibility: visible; }
+.pr-cards { position: relative; flex: 1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+.pr-card, .pr-both {
+  --mx: 50%; --my: -20%;
+  position: relative; isolation: isolate;
+  border-radius: 32px;
+  background: #000;
+  box-shadow: 0 30px 90px -30px rgba(255, 255, 255, 0.2), inset 0 -90px 70px -70px rgba(255, 255, 255, 0.13);
+}
+/* Rim: lit at the top and bottom like the edge of a slab, plus a light that follows the pointer */
+.pr-card::after, .pr-both::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1px; pointer-events: none;
+  background:
+    radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.6), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2) 22%, rgba(255, 255, 255, 0.16) 70%, rgba(255, 255, 255, 0.42));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.pr-card { display: flex; flex-direction: column; padding: 12px; }
+.pr-lens { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; }
+
+/* One rhythm in every card: the same five points on the same step, equal space either side of
+   the rule, and clear room above the button */
+.pr-plan { --gap: 42px; flex: 1; display: flex; flex-direction: column; padding: clamp(92px, 9cqw, 112px) clamp(18px, 2.4cqw, 30px) calc(var(--gap) + 14px); }
+.pr-set.is-on .pr-plan { animation: pr-in 0.5s var(--ease); }
+@keyframes pr-in { from { opacity: 0; transform: translateY(10px); } }
+.pr-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 20px; line-height: 1.4; letter-spacing: -0.015em; color: #fff; }
+.pr-title > * { font-size: inherit; font-weight: 500; }
+.pr-title > span { font-size: 15px; font-weight: 400; letter-spacing: 0; white-space: nowrap; color: rgba(255, 255, 255, 0.68); }
+.pr-title > span::first-letter { text-transform: uppercase; }
+.pr-price { margin-top: 22px; font-size: clamp(44px, 4.7cqw, 58px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; color: #fff; }
+.pr-price small { font-size: 0.42em; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.68); }
+.pr-for { margin-top: 20px; font-size: 17px; line-height: 1.45; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.9); }
+.pr-plan ul { list-style: none; display: grid; gap: 22px; margin-top: var(--gap); padding-top: var(--gap); border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.pr-plan li { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: clamp(12px, 1.5cqw, 20px); min-height: 32px; font-size: 16px; line-height: 1.35; color: rgba(255, 255, 255, 0.82); }
+.pr-plan li svg { width: 32px; height: 32px; fill: rgba(255, 255, 255, 0.09); stroke: rgba(255, 255, 255, 0.12); }
+.pr-plan li path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons follow the card's corner: its radius less the gap around them */
+.pr .pr-key { --am-h: 60px; border-radius: 20px; }
+.pr-key .am-tab { border-radius: 16px; clip-path: inset(0 100% 0 0 round 16px); }
+.pr-key:hover .am-tab, .pr-key:focus-visible .am-tab { clip-path: inset(0 0 0 0 round 16px); }
+.pr .pr-key-dark { background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); color: #fff; }
+
+.pr-note { max-width: min(680px, 57cqw); min-height: 5.8em; margin: 36px auto 0; font-size: 16px; line-height: 1.6; text-align: center; text-wrap: balance; color: rgba(255, 255, 255, 0.68); }
+.pr-vary { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; font-size: 17px; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: #fff; }
+.pr-vary svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+.pr-note a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Website and SEO together: one wide slab of the same glass */
+.pr-both {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center;
+  max-width: 1240px; margin: clamp(56px, 6.4vw, 88px) auto clamp(56px, 7vw, 100px); padding: clamp(28px, 4vw, 56px);
+  scroll-margin-top: 140px;
+}
+.pr-both-copy > :first-child { font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; color: #fff; text-wrap: balance; }
+.pr-both-copy p { max-width: 34em; margin-top: 18px; font-size: 17px; line-height: 1.6; text-wrap: balance; color: rgba(255, 255, 255, 0.68); }
+.pr-both dl { margin: 28px 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.pr-both dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 6px 0; font-size: 16px; color: rgba(255, 255, 255, 0.72); }
+.pr-both dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr-both .pr-key { width: 100%; }
+.pr-both .pr-price { font-size: clamp(44px, 4.3vw, 58px); } /* same size as the cards', which measure the stage */
+
+/* Price line on the service pages that have packages */
+.sv-price-link { color: #fff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+/* ---------- Responsive ---------- */
+/* Three narrow cards: everything a step smaller, so each line still fits on one */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .pr-plan { padding-left: 12px; padding-right: 12px; }
+  .pr-plan li { grid-template-columns: 28px 1fr; gap: 10px; font-size: 15px; }
+  .pr-plan li svg { width: 28px; height: 28px; }
+}
+/* One card to a row: price on the left, what's included on the right. Each service now has
+   its own height, so the one not on show steps out of the layout. */
+@media (max-width: 1023px) {
+  .pr-set:not(.is-on) { display: none; }
+  .pr-cards { grid-template-columns: minmax(0, 1fr); }
+  .pr-plan { --gap: 36px; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); column-gap: 24px; padding: 76px 28px 40px; }
+  .pr-card + .pr-card .pr-plan { padding-top: 40px; } /* only the first card has the word behind it */
+  .pr-plan ul { gap: 18px; margin: 0; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.3); align-content: start; }
+  .pr-note { max-width: 600px; min-height: 0; }
+  .pr-both { grid-template-columns: minmax(0, 1fr); }
+}
+/* Too narrow for two columns in a card */
+@media (max-width: 719px) {
+  .pr-plan { --gap: 30px; display: flex; padding: 60px 14px 36px; }
+  .pr-card + .pr-card .pr-plan { padding-top: 32px; }
+  .pr-plan ul { margin-top: var(--gap); padding: var(--gap) 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+}
+@media (max-width: 639px) {
+  .pr-stage { padding-top: 92px; }
+  .pr-bar { min-height: 50px; }
+  .pr-switch button { min-width: 104px; }
+  .pr-word { margin-top: 14px; }
+  .pr-sets { margin-top: -13cqw; }
+  .pr-cards { gap: 16px; }
+  .pr-price { font-size: clamp(40px, 15cqw, 58px); }
+  .pr-card, .pr-both { border-radius: 28px; }
+  .pr .pr-key { --am-h: 56px; border-radius: 16px; }
+  .pr-key .am-tab { border-radius: 12px; }
+  .pr-both { padding: 30px 24px 24px; }
+  .pr-both .pr-price { font-size: clamp(40px, 13.3vw, 58px); }
+}
+@media (max-width: 359px) {
+  .pr-title { gap: 10px; font-size: 18px; }
+  .pr-title > span { font-size: 14px; }
+  .pr-vary { gap: 8px; font-size: 14px; }
+  .pr-both { padding-left: 18px; padding-right: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-set.is-on .pr-plan { animation: none; }
+  .pr-switch::before, .pr-streaks, .pr-lens { transition: none; }
+}

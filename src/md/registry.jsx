@@ -17,6 +17,7 @@ import { COPY as START_COPY, STEPS as START_STEPS, SERVICES as START_SERVICES, B
 import { COPY as CAREERS_COPY, PERKS } from '../pages/Careers.jsx';
 import { UPDATED, PRIVACY, PRIVACY_HEAD, TERMS, TERMS_HEAD } from '../pages/Legal.jsx';
 import { SERVICES as SERVICE_PAGES, servicePath } from '../services.js';
+import { BUNDLE, COPY as PRICING_COPY, FAQ as PRICING_FAQ, GROUPS, bundleParts, money } from '../pricing.js';
 import { workFor } from '../pages/ServicePage.jsx';
 import { esc, h, link, list, ordered, table, inline, page } from './format.js';
 
@@ -58,6 +59,17 @@ const home = () => [
     ),
   ].join('\n\n'),
   [
+    h(2, 'Pricing'),
+    table(
+      ['Package', 'Price'],
+      [
+        ...GROUPS.flatMap((g) => g.plans.map((p) => [`${esc(g.label)}: ${esc(p.name)}`, `${p.from ? 'from ' : ''}${money(p.price)} ${g.unit}`])),
+        [esc(BUNDLE.name), money(BUNDLE.price)],
+      ]
+    ),
+    `${link('What each package includes', '/pricing')}.`,
+  ].join('\n\n'),
+  [
     h(2, 'About ACME TECH'),
     `${esc(STATEMENT)} ${esc(CARDS.studio.join(' '))}`,
     `${h(3, 'In numbers')}\n\n${list(NUMBERS.map((n) => `**${n.n}${n.suffix} ${esc(n.k.toLowerCase())}**: ${esc(n.d)}`))}`,
@@ -84,6 +96,23 @@ const start = () => [
   ].join('\n\n'),
   `${h(2, 'Contact')}\n\n${contact()}\n- Reply time: ${esc(START_COPY.reply)}`,
 ];
+
+const pricing = () => {
+  const { parts, separate, saving } = bundleParts();
+  return [
+    esc(PRICING_COPY.lede),
+    ...GROUPS.map((g) =>
+      [
+        h(2, g.label),
+        esc(g.vary ? `${g.intro} ${g.vary}` : g.intro),
+        ...g.plans.map((p) => `${h(3, `${p.name}: ${p.from ? 'from ' : ''}${money(p.price)} ${g.unit}`)}\n\n${esc(p.for)}\n\n${list(p.features.map(esc))}`),
+      ].join('\n\n')
+    ),
+    `${h(2, `${BUNDLE.name}: ${money(BUNDLE.price)}`)}\n\n${esc(BUNDLE.copy)}\n\n${list([...parts.map(([k, v]) => `${esc(k)}: ${v}`), `Bought separately: ${money(separate)}`, `Saving: ${money(saving)}`])}`,
+    `${h(2, 'Common questions')}\n\n${PRICING_FAQ.map(([q, a]) => `${h(3, q)}\n\n${esc(a)}`).join('\n\n')}`,
+    `${h(2, 'Get started')}\n\n${link('Start a project', '/start')} or contact us:\n\n${contact()}`,
+  ];
+};
 
 const careers = () => [
   esc(CAREERS_COPY.lede),
@@ -116,8 +145,9 @@ const legal = (head, sections) => () => [
 
 // Route → how to write it. `updated` is when the content last changed, where we know it.
 const RENDERERS = {
-  '/': { body: home, related: [...SERVICE_PAGES.map((s) => [cap(s.name), servicePath(s)]), ['Start a project', '/start'], ['Careers', '/careers'], ['Privacy policy', '/privacy'], ['Terms of use', '/terms']] },
+  '/': { body: home, related: [...SERVICE_PAGES.map((s) => [cap(s.name), servicePath(s)]), ['Pricing', '/pricing'], ['Start a project', '/start'], ['Careers', '/careers'], ['Privacy policy', '/privacy'], ['Terms of use', '/terms']] },
   '/start': { body: start, related: [['Home', '/'], ['Selected work', '/#work'], ['Privacy policy', '/privacy']] },
+  '/pricing': { body: pricing, related: [...SERVICE_PAGES.filter((s) => s.pricing).map((s) => [cap(s.name), servicePath(s)]), ['Start a project', '/start']] },
   '/careers': { body: careers, related: [['Home', '/'], ['About ACME TECH', '/#about'], ['Privacy policy', '/privacy']] },
   ...Object.fromEntries(
     SERVICE_PAGES.map((s) => [

@@ -49,8 +49,9 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 50px rgba(255, 255, 255, 0.18), 0 20px 50px -10px rgba(0, 0, 0, 0.9);
 }
 .tl-core svg { width: 46px; height: 46px; fill: #fff; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6)); }
+/* Clear of the outer ring, which grows a few pixels past the hub as it breathes */
 .tl-label {
-  position: absolute; bottom: -30px;
+  position: absolute; top: calc(100% + 22px);
   display: inline-flex; align-items: center; gap: 8px;
   padding: 7px 14px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
@@ -126,7 +127,7 @@
 
   .tl-fan { display: block; grid-column: 1 / -1; width: 100%; height: 56px; overflow: visible; }
   .tl-fan-in { order: 2; }
-  .tl-fan-out { order: 4; margin-top: 30px; }
+  .tl-fan-out { order: 4; margin-top: 54px; }
   .tl-fan .tl-pulse { stroke-dasharray: 22 400; stroke-dashoffset: 22; animation: tl-fall 2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
   @keyframes tl-fall { to { stroke-dashoffset: -140; } }
 

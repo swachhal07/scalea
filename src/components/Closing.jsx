@@ -16,7 +16,7 @@ export const COPY = {
 
 const COLS = [
   { k: 'Services', links: SERVICES.map((s) => s.label) },
-  { k: 'Company', links: ['About', 'Work', 'Process', 'Careers'] },
+  { k: 'Company', links: ['About', 'Work', 'Process', 'Pricing', 'Careers'] },
   { k: 'Contact', links: [SITE.email, SITE.phone, 'Kathmandu, Nepal', 'WhatsApp us'] },
 ];
 
@@ -26,7 +26,7 @@ const COLS = [
 const HREFS = {
   Work: '/#work', Process: '/#process', About: '/#about',
   'Kathmandu, Nepal': null,
-  Careers: '/careers',
+  Careers: '/careers', Pricing: '/pricing',
   ...Object.fromEntries(SERVICES.map((s) => [s.label, servicePath(s)])),
 };
 

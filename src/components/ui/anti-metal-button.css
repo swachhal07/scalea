@@ -29,10 +29,11 @@
 /* The dark tab: hidden at rest, sweeps in from the left across the whole key on hover. */
 .am-tab {
   position: absolute; top: 4px; bottom: 4px; left: 4px; z-index: 1;
-  display: flex; align-items: center; gap: 10px;
+  /* Spread to both ends: the row starts and stops the same distance from the edge */
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
   width: calc(100% - 8px);
   clip-path: inset(0 100% 0 0 round 8px);
-  padding: 0 10px 0 calc((var(--am-tab) - 14px) / 2);
+  padding: 0 calc((var(--am-tab) - 14px) / 2);
   overflow: hidden;
   border-radius: 8px;
   background: linear-gradient(180deg, var(--am-from) 0%, var(--am-to) 100%);
@@ -50,7 +51,12 @@
    so fifty idle dots per button running forever would cost every frame on every page. */
 .am-dot { transform-box: fill-box; transform-origin: center; opacity: 0.25; }
 .am-btn:hover .am-dot, .am-btn:focus-visible .am-dot { animation: am-dot-wave 1.4s ease-in-out infinite; }
+/* Weak hardware fades each chevron as one piece, which the browser can do without repainting */
+.low-end .am-btn .am-dot { animation: none; opacity: 1; }
+.low-end .am-btn .am-tab svg { opacity: 0.25; }
+.low-end .am-btn:hover .am-tab svg, .low-end .am-btn:focus-visible .am-tab svg { animation: am-chevron-wave 1.4s ease-in-out var(--am-delay) infinite; }
+@keyframes am-chevron-wave { 0%, 70%, 100% { opacity: 0.25; } 35% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .am-dot { animation: none; opacity: 1; }
+  .am-btn .am-dot, .am-btn .am-tab svg { animation: none !important; opacity: 1 !important; }
   .am-tab { transition: none; }
 }

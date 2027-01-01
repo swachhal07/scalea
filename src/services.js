@@ -1,7 +1,8 @@
 // One page per service at /services/<slug>. Plain data, so src/seo.js (and through it the
 // Vercel middleware) can read it: the page component, its markdown version, llms.txt, the
 // sitemap and the Service JSON-LD all come from here. `label` is the footer link text,
-// `card` the "What we do" card that links here, and `work` the case-study service tags
+// `card` the "What we do" card that links here, `pricing` the group of packages in
+// src/pricing.js that covers it, and `work` the case-study service tags
 // whose clients are listed on the page.
 
 export const SERVICES = [
@@ -9,6 +10,7 @@ export const SERVICES = [
     slug: 'web-development',
     label: 'Web Development',
     card: 'build',
+    pricing: 'website',
     name: 'Web development',
     title: 'Web Development Company in Nepal — ACME TECH',
     description:
@@ -32,7 +34,7 @@ export const SERVICES = [
     work: ['Web Development'],
     faq: [
       ['How long does a website take?', 'Most builds follow our seven-day process: kickoff on day one, a clickable prototype on day two, building with daily previews on days three to five, testing on day six and launch by day seven. Larger web apps are planned in the same daily cycles.'],
-      ['How much does a website cost?', 'Every project gets a fixed-scope proposal with scope, timeline and price in writing within three working days of a 20-minute call. Budgets on our project form range from under $5k to $50k+.'],
+      ['How much does a website cost?', 'Our website packages and what each includes are on the pricing page. Every project gets a fixed-scope proposal with scope, timeline and price in writing within three working days of a 20-minute call. Budgets on our project form range from under $5k to $50k+.'],
       ['Do you work with clients outside Nepal?', 'Yes. The studio is in Kathmandu and works with brands in Nepal and around the world, with a live preview link so you can follow progress from anywhere.'],
     ],
   },
@@ -132,6 +134,7 @@ export const SERVICES = [
     slug: 'seo-paid-ads',
     label: 'SEO & Paid Ads',
     card: 'market',
+    pricing: 'seo',
     name: 'SEO and paid ads',
     title: 'SEO Agency & Google / Meta Ads in Nepal — ACME TECH',
     description:
